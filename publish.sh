@@ -73,13 +73,10 @@ def regenerate():
                             "versionDescription": v["localizedDescription"],
                             "downloadURL": v["downloadURL"], "size": v["size"]}
         a.update(legacy(vs[0]))
-        # Feather's AltSourceKit (KSign/KravaSigner-like) lists `subtitle ?? localizedDescription`,
-        # so the subtitle carries the version's own change line.
-        a["subtitle"] = line(vs[0])
         out.append(a)
         for v in vs[1:]:
             old = {k: x for k, x in a.items() if k not in ("versions",)}
-            old.update(legacy(v), name=f"{a['name']} {v['version']}", versions=[v], subtitle=line(v),
+            old.update(legacy(v), name=f"{a['name']} {v['version']}", versions=[v],
                        localizedDescription=f"{ent['description']}\n\nVersioner:\n{v['localizedDescription']}")
             out.append(old)
     alt["apps"] = out
