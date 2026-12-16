@@ -4,6 +4,19 @@
   "sourceURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/esign.json",
   "apps": [
     {
+      "name": "Materialkalkylator 1.5.3",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "version": "1.5.3",
+      "versionDate": "2026-12-16",
+      "versionDescription": "Senaste öppnas i en fast höjd så att toppen står still, ny lista med stora antal per dag, fast rubrikrad och inga dubbletter.",
+      "size": 667733,
+      "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.3.ipa",
+      "developerName": "Filip",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500"
+    },
+    {
       "name": "Materialkalkylator 1.5.2",
       "bundleIdentifier": "se.pelto.materialkalkylator",
       "version": "1.5.2",
