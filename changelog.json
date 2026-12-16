@@ -1,0 +1,11 @@
+{
+  "se.pelto.materialkalkylator": {
+    "description": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+    "notes": {
+      "1.3|4": "Finja Murblock Fördel ECO tillagd.",
+      "1.2|3": "Toppfältet ligger kvar och sidan studsar inte längre vid scroll.",
+      "1.1|2": "Yta som längd × höjd, och sparade projekt.",
+      "1.0|1": "Första versionen: puts, murbruk och sten för en vägg, med säckar och pallar."
+    }
+  }
+}

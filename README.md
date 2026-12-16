@@ -22,11 +22,12 @@ The apps are unsigned; the signer signs them with your own certificate when it i
 
 ## Files
 
-- `apps.json`: AltStore source format (faq.altstore.io/developers/make-a-source), read by KSign, Feather and SideStore.
+- `apps.json`: AltStore source format (faq.altstore.io/developers/make-a-source), read by KSign, Feather and SideStore. The first entry per app (plain name) carries all `versions` and is the one updates follow; for signers that read only top-level fields (KravaSigner) it also has legacy `version`/`versionDate`/`versionDescription`/`downloadURL`/`size`, a changelog of all versions, and each older version follows as its own entry "<App> <version>". Strict AltStore rejects duplicate bundle IDs in one source; KravaSigner is what this is tuned for.
+- `changelog.json`: each app's base description and the one-line note per version; `publish.sh` builds the changelogs from it.
 - `esign.json`: ESign's flat format, which has no version list: one entry per version (`version`, `versionDate`, `downloadURL`, `size`), newest first, named "<App> <version>".
 - `ipa/`: every published `.ipa`, as `<App>-<version>.ipa`. `apps.json` lists them newest first, so signers offer the newest as the update and older ones stay installable.
 - `icons/`: app icons, taken from the newest `.ipa`.
-- `publish.sh <app.ipa> [--desc TEXT] [--notes TEXT] [--date ISO] [--no-commit] [--no-push]`: adds a new build: copies it in, reads bundle ID, version and build from its `Info.plist`, extracts the icon, adds the version to both JSON files (older builds stay), commits and pushes. It refuses a version + build that is already in the source.
+- `publish.sh <app.ipa> [--desc TEXT] [--notes TEXT] [--date ISO] [--no-commit] [--no-push]`: adds a new build: copies it in, reads bundle ID, version and build from its `Info.plist`, extracts the icon, adds the version to both JSON files (older builds stay), commits and pushes. It refuses a version + build that is already in the source. `publish.sh --refresh` only regenerates the JSON (e.g. after editing `changelog.json`).
 
 ## Status
 
