@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5",
+          "buildVersion": "6",
+          "date": "2026-12-16T15:42:06+01:00",
+          "localizedDescription": "Ny design med glas: resultatet syns medan du skriver, längd × höjd på appens egen knappsats, Ny-knapp för nästa vägg, Spara och Senaste i nedre raden.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.ipa",
+          "size": 626813,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.4",
           "buildVersion": "5",
           "date": "2026-12-16T13:32:36+01:00",
