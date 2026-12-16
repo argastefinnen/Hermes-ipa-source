@@ -88,6 +88,7 @@ for f in os.listdir("ipa"):
         if os.path.exists(f"ipa/{f}"):
             os.remove(f"ipa/{f}")
         removed.append(f)
+os.makedirs("ipa", exist_ok=True)   # git rm drops ipa/ when it held the only file
 shutil.copyfile(src, dest)
 size = os.path.getsize(dest)
 if size > 50 * 1024 * 1024:
