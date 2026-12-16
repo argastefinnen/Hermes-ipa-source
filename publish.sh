@@ -144,7 +144,7 @@ Checked: version/build/bundle read from the ipa's Info.plist; $SIZE bytes.
 Undo: git revert this commit and push-safe.
 Ref: publish.sh"
 if [ "$PUSH" = 1 ]; then
-  "$HOME/work/github/push-safe"
+  "$HOME/work/tools/github/push-safe"
 else
   echo "committed, not pushed (--no-push)"
 fi
