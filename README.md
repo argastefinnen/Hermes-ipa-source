@@ -23,10 +23,10 @@ The apps are unsigned; the signer signs them with your own certificate when it i
 ## Files
 
 - `apps.json`: AltStore source format (faq.altstore.io/developers/make-a-source), read by KSign, Feather and SideStore.
-- `esign.json`: ESign's flat format (one entry per app with `version`, `versionDate`, `downloadURL`, `size`).
-- `ipa/`: the latest `.ipa` of each app (older versions are not kept here).
-- `icons/`: app icons, taken from each `.ipa`.
-- `publish.sh <app.ipa> [--desc TEXT] [--notes TEXT] [--no-push]`: copies a new build in, reads bundle ID, version and build from its `Info.plist`, extracts the icon, rewrites both JSON files, removes the app's previous `.ipa`, commits and pushes.
+- `esign.json`: ESign's flat format, which has no version list: one entry per version (`version`, `versionDate`, `downloadURL`, `size`), newest first, named "<App> <version>".
+- `ipa/`: every published `.ipa`, as `<App>-<version>.ipa`. `apps.json` lists them newest first, so signers offer the newest as the update and older ones stay installable.
+- `icons/`: app icons, taken from the newest `.ipa`.
+- `publish.sh <app.ipa> [--desc TEXT] [--notes TEXT] [--date ISO] [--no-commit] [--no-push]`: adds a new build: copies it in, reads bundle ID, version and build from its `Info.plist`, extracts the icon, adds the version to both JSON files (older builds stay), commits and pushes. It refuses a version + build that is already in the source.
 
 ## Status
 

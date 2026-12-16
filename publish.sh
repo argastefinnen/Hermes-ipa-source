@@ -1,26 +1,30 @@
 #!/usr/bin/env bash
-# publish.sh <app.ipa> [--desc "Swedish description"] [--notes "what's new"] [--no-push]
-# Copies an .ipa into ipa/, reads bundle ID / version / build from its Info.plist,
-# extracts the icon, rewrites apps.json (AltStore/KSign/Feather) and esign.json (ESign),
-# removes the app's previous .ipa, commits and runs push-safe.
+# publish.sh <app.ipa> [--desc TEXT] [--notes TEXT] [--date ISO] [--no-commit] [--no-push]
+# ADDS a build to the source: copies the .ipa into ipa/, reads bundle ID / version /
+# build from its Info.plist, extracts the icon, adds the version (newest first) to
+# apps.json (AltStore/KSign/Feather) and regenerates esign.json (ESign, one entry per
+# version), then commits and runs push-safe. Older builds stay. A version+build that
+# is already in the source is refused.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-[ $# -ge 1 ] || { echo "usage: $0 <app.ipa> [--desc TEXT] [--notes TEXT] [--no-push]" >&2; exit 2; }
+[ $# -ge 1 ] || { echo "usage: $0 <app.ipa> [--desc TEXT] [--notes TEXT] [--date ISO] [--no-commit] [--no-push]" >&2; exit 2; }
 IPA=$1; shift
-DESC=""; NOTES=""; PUSH=1
+DESC=""; NOTES=""; DATE=""; COMMIT=1; PUSH=1
 while [ $# -gt 0 ]; do
   case $1 in
     --desc) DESC=$2; shift 2 ;;
     --notes) NOTES=$2; shift 2 ;;
+    --date) DATE=$2; shift 2 ;;
+    --no-commit) COMMIT=0; PUSH=0; shift ;;
     --no-push) PUSH=0; shift ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
 [ -f "$IPA" ] || { echo "no such file: $IPA" >&2; exit 1; }
 
-OUT=$(DESC="$DESC" NOTES="$NOTES" python3 - "$IPA" <<'PY'
-import json, os, plistlib, shutil, subprocess, sys, zipfile, datetime
+OUT=$(DESC="$DESC" NOTES="$NOTES" DATE="$DATE" python3 - "$IPA" <<'PY'
+import json, os, plistlib, shutil, sys, zipfile, datetime
 
 RAW = "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main"
 src = sys.argv[1]
@@ -38,26 +42,6 @@ name = info.get("CFBundleName") or info.get("CFBundleDisplayName") or bid
 minos = info.get("MinimumOSVersion")
 privacy = {k: v for k, v in info.items() if k.endswith("UsageDescription")}
 
-# icon: CFBundleIconFile, else the largest AppIcon*.png in the bundle
-icon_rel = None
-cands = []
-if info.get("CFBundleIconFile"):
-    f = info["CFBundleIconFile"]
-    cands.append(appdir + (f if f.endswith(".png") else f + ".png"))
-cands += sorted((n for n in z.namelist() if n.startswith(appdir + "AppIcon") and n.endswith(".png")
-                 and n.count("/") == 2), key=lambda n: -z.getinfo(n).file_size)
-for c in cands:
-    if c in z.namelist():
-        os.makedirs("icons", exist_ok=True)
-        icon_rel = f"icons/{bid}.png"
-        with open(icon_rel, "wb") as fh:
-            fh.write(z.read(c))
-        break
-
-os.makedirs("ipa", exist_ok=True)
-fname = f"{name}-{ver}.ipa".replace(" ", "-")
-dest = f"ipa/{fname}"
-
 def load(path, default):
     try:
         with open(path) as fh:
@@ -74,28 +58,45 @@ es = load("esign.json", {"name": "Hermes appar", "identifier": "se.hermes.ipa-so
                          "sourceURL": f"{RAW}/esign.json", "apps": []})
 
 old = next((a for a in alt["apps"] if a["bundleIdentifier"] == bid), None)
-desc = os.environ.get("DESC") or (old or {}).get("localizedDescription") or name
-notes = os.environ.get("NOTES") or f"Version {ver}"
+versions = (old or {}).get("versions", [])
+if any(v["version"] == ver and str(v["buildVersion"]) == build for v in versions):
+    sys.exit(f"REFUSED: {bid} {ver} ({build}) is already in the source")
 
-# remove the app's previous ipa(s) (from the JSON and any stale file of this app name)
-removed = []
-prev = {v["downloadURL"].rsplit("/", 1)[-1] for v in (old or {}).get("versions", [])}
-for f in os.listdir("ipa"):
-    stem = f"{name}-".replace(" ", "-")
-    same_app = f.startswith(stem) and f[len(stem):][:1].isdigit() and f.endswith(".ipa")
-    if f != fname and (f in prev or same_app):
-        subprocess.run(["git", "rm", "-q", "--ignore-unmatch", f"ipa/{f}"], check=True)
-        if os.path.exists(f"ipa/{f}"):
-            os.remove(f"ipa/{f}")
-        removed.append(f)
-os.makedirs("ipa", exist_ok=True)   # git rm drops ipa/ when it held the only file
+stem = name.replace(" ", "-")
+dest = f"ipa/{stem}-{ver}.ipa"
+if os.path.exists(dest):            # same version, new build: keep both files
+    dest = f"ipa/{stem}-{ver}-{build}.ipa"
+if os.path.exists(dest):
+    sys.exit(f"REFUSED: {dest} already exists")
+
+# icon: CFBundleIconFile, else the largest AppIcon*.png in the bundle (newest build wins)
+icon_rel = None
+cands = []
+if info.get("CFBundleIconFile"):
+    f = info["CFBundleIconFile"]
+    cands.append(appdir + (f if f.endswith(".png") else f + ".png"))
+cands += sorted((n for n in z.namelist() if n.startswith(appdir + "AppIcon") and n.endswith(".png")
+                 and n.count("/") == 2), key=lambda n: -z.getinfo(n).file_size)
+for c in cands:
+    if c in z.namelist():
+        os.makedirs("icons", exist_ok=True)
+        icon_rel = f"icons/{bid}.png"
+        with open(icon_rel, "wb") as fh:
+            fh.write(z.read(c))
+        break
+
+os.makedirs("ipa", exist_ok=True)
 shutil.copyfile(src, dest)
 size = os.path.getsize(dest)
 if size > 50 * 1024 * 1024:
-    sys.exit(f"{dest} is {size} bytes; GitHub warns above 50 MB, refuses above 100 MB")
-today = datetime.date.today().isoformat()
+    os.remove(dest)
+    sys.exit(f"{src} is {size} bytes; GitHub warns above 50 MB, refuses above 100 MB")
 
-version = {"version": ver, "buildVersion": build, "date": today, "localizedDescription": notes,
+date = os.environ.get("DATE") or datetime.datetime.now().astimezone().replace(microsecond=0).isoformat()
+desc = os.environ.get("DESC") or (old or {}).get("localizedDescription") or name
+notes = os.environ.get("NOTES") or f"Version {ver}"
+
+version = {"version": ver, "buildVersion": build, "date": date, "localizedDescription": notes,
            "downloadURL": f"{RAW}/{dest}", "size": size}
 if minos:
     version["minOSVersion"] = minos
@@ -109,36 +110,38 @@ app = {
     "tintColor": (old or {}).get("tintColor", "#FF9500"),
     "category": (old or {}).get("category", "utilities"),
     "screenshots": (old or {}).get("screenshots", []),
-    "versions": [version],                       # only the latest version is kept
+    "versions": [version] + versions,       # newest first: AltStore takes the first as latest
     "appPermissions": {"entitlements": [], "privacy": privacy},
 }
 alt["apps"] = [app if a["bundleIdentifier"] == bid else a for a in alt["apps"]]
 if not old:
     alt["apps"].append(app)
 
-# ESign: flat legacy format, one entry per app with the version fields inline
-esapp = {"name": name, "bundleIdentifier": bid, "version": ver, "versionDate": today,
-         "versionDescription": notes, "size": size, "downloadURL": version["downloadURL"],
-         "developerName": app["developerName"], "localizedDescription": desc,
-         "iconURL": app["iconURL"], "tintColor": app["tintColor"]}
-if any(a["bundleIdentifier"] == bid for a in es["apps"]):
-    es["apps"] = [esapp if a["bundleIdentifier"] == bid else a for a in es["apps"]]
-else:
-    es["apps"].append(esapp)
+# ESign's format has no version list: one entry per version, newest first,
+# with the version in the name.
+es["apps"] = [
+    {"name": f"{a['name']} {v['version']}", "bundleIdentifier": a["bundleIdentifier"],
+     "version": v["version"], "versionDate": v["date"][:10],
+     "versionDescription": v.get("localizedDescription", ""), "size": v["size"],
+     "downloadURL": v["downloadURL"], "developerName": a["developerName"],
+     "localizedDescription": a["localizedDescription"], "iconURL": a["iconURL"],
+     "tintColor": a["tintColor"]}
+    for a in alt["apps"] for v in a["versions"]]
 
 for path, data in (("apps.json", alt), ("esign.json", es)):
     with open(path, "w") as fh:
         json.dump(data, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
-print(f"{name}|{ver}|{build}|{bid}|{dest}|{size}|{','.join(removed) or '-'}")
+print(f"{name}|{ver}|{build}|{bid}|{dest}|{size}")
 PY
 )
-IFS='|' read -r NAME VER BUILD BID DEST SIZE REMOVED <<<"$OUT"
-echo "published $NAME $VER ($BUILD) $BID -> $DEST, $SIZE bytes; removed: $REMOVED"
+IFS='|' read -r NAME VER BUILD BID DEST SIZE <<<"$OUT"
+echo "added $NAME $VER ($BUILD) $BID -> $DEST, $SIZE bytes"
 
 git add -A apps.json esign.json ipa icons
+[ "$COMMIT" = 1 ] || { echo "staged, not committed (--no-commit)"; exit 0; }
 if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
-git commit -q -m "source: $NAME $VER ($BUILD)" \
+git commit -q -m "source: add $NAME $VER ($BUILD)" \
   -m "Why: new build of $BID for the signer sources.
 Checked: version/build/bundle read from the ipa's Info.plist; $SIZE bytes.
 Undo: git revert this commit and push-safe.
