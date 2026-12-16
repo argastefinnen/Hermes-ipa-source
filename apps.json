@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5.1",
+          "buildVersion": "7",
+          "date": "2026-12-16T15:49:46+01:00",
+          "localizedDescription": "Sidan får plats utan att scrolla: Ny-knappen sitter bredvid antalet och rutorna är lite lägre.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.1.ipa",
+          "size": 630523,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5",
           "buildVersion": "6",
           "date": "2026-12-16T15:42:06+01:00",
