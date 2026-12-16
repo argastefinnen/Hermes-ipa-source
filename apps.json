@@ -1,0 +1,34 @@
+{
+  "name": "Hermes appar",
+  "subtitle": "Filips egna iPhone-appar",
+  "description": "Appar byggda för eget bruk. Lägg till källan i din signer så kommer uppdateringarna automatiskt.",
+  "apps": [
+    {
+      "name": "Materialkalkylator",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "developerName": "Filip",
+      "subtitle": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500",
+      "category": "utilities",
+      "screenshots": [],
+      "versions": [
+        {
+          "version": "1.3",
+          "buildVersion": "4",
+          "date": "2026-12-16",
+          "localizedDescription": "Finja Murblock Fördel ECO tillagd.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.3.ipa",
+          "size": 487909,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    }
+  ],
+  "news": []
+}
