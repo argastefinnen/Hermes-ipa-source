@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5.4",
+          "buildVersion": "10",
+          "date": "2026-12-17T07:44:13+01:00",
+          "localizedDescription": "Rättar fem fel från testerna: sidan rullar upp efter Klar, Räkna-raden hamnar inte under knapparna, mm syns i enhetsvalet, byte från L × H till m² behåller summan, Dela/Spara i Uträkning täcker inte texten.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.4.ipa",
+          "size": 679055,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5.3",
           "buildVersion": "9",
           "date": "2026-12-16T16:23:48+01:00",
