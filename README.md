@@ -30,4 +30,4 @@ The apps are unsigned; the signer signs them with your own certificate when it i
 
 ## Status
 
-Public on purpose (the only public Hermes repo). No source code here; each app's source lives in its own private repo.
+Public on purpose. No source code here; each app's source lives in its own private repo.
