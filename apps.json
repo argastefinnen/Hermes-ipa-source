@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5.5",
+          "buildVersion": "11",
+          "date": "2026-12-22T08:23:28+01:00",
+          "localizedDescription": "Rättar åtta räkne- och sparfel, bland annat att fel sten kunde väljas efter bruket, att säckstorleken följde med mellan flikarna och att L × H till m² räknade fel. Tydligare listor och hela stennamn.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.5.ipa",
+          "size": 704704,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5.4",
           "buildVersion": "10",
           "date": "2026-12-17T07:44:13+01:00",
