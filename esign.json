@@ -4,6 +4,19 @@
   "sourceURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/esign.json",
   "apps": [
     {
+      "name": "Materialkalkylator 1.5.6",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "version": "1.5.6",
+      "versionDate": "2026-12-22",
+      "versionDescription": "Rättar att gamla mått kom tillbaka: om du tömde m² (eller skrev 0) och bytte till L × H räknades de gamla raderna igen, och tömda rader tog tillbaka gammal m². Gav fel mängd. Kolla sparade väggar där du bytt mellan m² och L × H: stämmer yta och öppningar?",
+      "size": 705019,
+      "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.6.ipa",
+      "developerName": "Filip",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500"
+    },
+    {
       "name": "Materialkalkylator 1.5.5",
       "bundleIdentifier": "se.pelto.materialkalkylator",
       "version": "1.5.5",

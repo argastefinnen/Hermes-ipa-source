@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5.6",
+          "buildVersion": "12",
+          "date": "2026-12-22T11:06:07+01:00",
+          "localizedDescription": "Rättar att gamla mått kom tillbaka: om du tömde m² (eller skrev 0) och bytte till L × H räknades de gamla raderna igen, och tömda rader tog tillbaka gammal m². Gav fel mängd. Kolla sparade väggar där du bytt mellan m² och L × H: stämmer yta och öppningar?",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.6.ipa",
+          "size": 705019,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5.5",
           "buildVersion": "11",
           "date": "2026-12-22T08:23:28+01:00",
