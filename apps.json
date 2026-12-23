@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.6",
+          "buildVersion": "14",
+          "date": "2026-12-23T15:53:15+01:00",
+          "localizedDescription": "Nytt: vikt och pallar för hela projektet, för att planera leverans och lyft. Varje material visar vikt och antal pallar, och under Leverans står summan för projektet. Där källorna anger olika vikt visas ett spann. Du kan skriva in egna värden. Saknas en uppgift står det vilken, och summan märks som ofullständig.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.6.ipa",
+          "size": 774931,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5.7",
           "buildVersion": "13",
           "date": "2026-12-23T12:41:49+01:00",
