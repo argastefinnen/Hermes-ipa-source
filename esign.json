@@ -4,6 +4,19 @@
   "sourceURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/esign.json",
   "apps": [
     {
+      "name": "Materialkalkylator 1.5.7",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "version": "1.5.7",
+      "versionDate": "2026-12-23",
+      "versionDescription": "Rättat: LECA block typ 3, 90 mm räknas nu med 10 block/m² i stället för 8. Tidigare versioner gav 20 % för få block. Titta igenom sparade projekt med LECA block typ 3, 90 mm: antalet där är nu högre. Även rättat: LECA murblock 15 och 25 cm, 48 st per pall i stället för ca 47.",
+      "size": 705141,
+      "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.7.ipa",
+      "developerName": "Filip",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500"
+    },
+    {
       "name": "Materialkalkylator 1.5.6",
       "bundleIdentifier": "se.pelto.materialkalkylator",
       "version": "1.5.6",

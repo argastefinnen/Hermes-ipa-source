@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.5.7",
+          "buildVersion": "13",
+          "date": "2026-12-23T12:41:49+01:00",
+          "localizedDescription": "Rättat: LECA block typ 3, 90 mm räknas nu med 10 block/m² i stället för 8. Tidigare versioner gav 20 % för få block. Titta igenom sparade projekt med LECA block typ 3, 90 mm: antalet där är nu högre. Även rättat: LECA murblock 15 och 25 cm, 48 st per pall i stället för ca 47.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.5.7.ipa",
+          "size": 705141,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.5.6",
           "buildVersion": "12",
           "date": "2026-12-22T11:06:07+01:00",
