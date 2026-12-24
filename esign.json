@@ -4,6 +4,19 @@
   "sourceURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/esign.json",
   "apps": [
     {
+      "name": "Materialkalkylator 1.6.1",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "version": "1.6.1",
+      "versionDate": "2026-12-24",
+      "versionDescription": "Rättat: svep på en sparad vägg frågar innan den tas bort, en vägg som sparas i ett annat projekt skriver inte över en med samma namn, och ett snabbt dubbeltryck på Klar byter inte säckvikt. Nytt: ändrar du en sparad vägg föreslår appen Ersätt, så att den inte räknas två gånger. Bruket får väggens namn, och stenlistan öppnar på din sten. Mängderna räknas som i 1.6. Titta igenom sparade projekt: ligger någon vägg dubbelt, eller saknas någon?",
+      "size": 907973,
+      "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.6.1.ipa",
+      "developerName": "Filip",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500"
+    },
+    {
       "name": "Materialkalkylator 1.6",
       "bundleIdentifier": "se.pelto.materialkalkylator",
       "version": "1.6",
