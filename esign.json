@@ -4,6 +4,19 @@
   "sourceURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/esign.json",
   "apps": [
     {
+      "name": "Materialkalkylator 1.7",
+      "bundleIdentifier": "se.pelto.materialkalkylator",
+      "version": "1.7",
+      "versionDate": "2026-12-25",
+      "versionDescription": "Nytt: när du rättar ytan på en sparad vägg följer väggens stenar, murbruk och puts med. Du ser gamla och nya mängder innan du sparar, och kan låta ett material vara kvar på den gamla ytan. Ett material som har en egen yta ändras inte, och det står där innan du sparar. Slankare utseende, tydligare tangenter i ljust läge, och väggar i längd × höjd öppnas i längden. Mängderna räknas som i 1.6.1. Titta igenom sparade väggar där du har ändrat ytan tidigare: då ändrades bara det material du hade öppet, så de andra kan ligga kvar på den gamla ytan.",
+      "size": 1005235,
+      "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.7.ipa",
+      "developerName": "Filip",
+      "localizedDescription": "Räknar ut puts, murbruk och sten för en vägg, med säckar och pallar. Snabb engångsräkning direkt på startsidan, gjord för att användas ute på bygget.",
+      "iconURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/icons/se.pelto.materialkalkylator.png",
+      "tintColor": "#FF9500"
+    },
+    {
       "name": "Materialkalkylator 1.6.1",
       "bundleIdentifier": "se.pelto.materialkalkylator",
       "version": "1.6.1",

@@ -15,6 +15,15 @@
       "screenshots": [],
       "versions": [
         {
+          "version": "1.7",
+          "buildVersion": "16",
+          "date": "2026-12-25T19:50:08+01:00",
+          "localizedDescription": "Nytt: när du rättar ytan på en sparad vägg följer väggens stenar, murbruk och puts med. Du ser gamla och nya mängder innan du sparar, och kan låta ett material vara kvar på den gamla ytan. Ett material som har en egen yta ändras inte, och det står där innan du sparar. Slankare utseende, tydligare tangenter i ljust läge, och väggar i längd × höjd öppnas i längden. Mängderna räknas som i 1.6.1. Titta igenom sparade väggar där du har ändrat ytan tidigare: då ändrades bara det material du hade öppet, så de andra kan ligga kvar på den gamla ytan.",
+          "downloadURL": "https://raw.githubusercontent.com/argastefinnen/Hermes-ipa-source/main/ipa/Materialkalkylator-1.7.ipa",
+          "size": 1005235,
+          "minOSVersion": "17.0"
+        },
+        {
           "version": "1.6.1",
           "buildVersion": "15",
           "date": "2026-12-24T13:47:53+01:00",
